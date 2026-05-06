@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 — Real Exam Style Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f5ef;
+  --white: #ffffff;
+  --border: #d0c8b4;
+  --ink: #1a1410;
+  --muted: #7a6a50;
+  --dim: #b0a080;
+  --navy: #1e2d45;
+  --navy2: #2d4060;
+  --gold: #b8820a;
+  --gold2: #d4a020;
+  --s1: #c8760a; /* Pacto — amber */
+  --s2: #2a7a3a; /* Conquista — green */
+  --s3: #1a5a8a; /* Cultural — blue */
+  --s4: #7a2a8a; /* Ideology — purple */
+  --cok: #1a5c2a;
+  --cbg: #eaf5ec;
+  --cbr: #2a8a44;
+  --cwr: #8b1a1a;
+  --cwbg: #fdf0f0;
+  --cwbr: #c03030;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Merriweather', Georgia, serif;
+  min-height: 100vh;
+  line-height: 1.65;
+}
+
+/* HEADER */
+header {
+  background: var(--navy);
+  color: #e8dfc8;
+  padding: 40px 24px 32px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+  position: relative; overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(184,130,10,.15), transparent 65%);
+}
+.h-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .62rem; font-weight: 800;
+  letter-spacing: .35em; text-transform: uppercase;
+  color: var(--gold2); margin-bottom: 12px;
+  display: block; position: relative;
+}
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 800; line-height: 1.1;
+  color: #fff; position: relative;
+}
+header h1 span { color: var(--gold2); }
+header p {
+  font-size: .9rem; font-style: italic;
+  color: #8a9ab8; margin-top: 8px;
+  position: relative;
+}
+.topic-row {
+  display: flex; flex-wrap: wrap;
+  gap: 6px; justify-content: center;
+  margin-top: 16px; position: relative;
+}
+.tp {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .58rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 2px;
+  border: 1px solid;
+}
+.tp1 { color: var(--s1); border-color: var(--s1); background: rgba(200,118,10,.12); }
+.tp2 { color: #4aaa5a; border-color: #4aaa5a; background: rgba(42,122,58,.12); }
+.tp3 { color: #4a8ab8; border-color: #4a8ab8; background: rgba(26,90,138,.12); }
+.tp4 { color: #aa5ab8; border-color: #aa5ab8; background: rgba(122,42,138,.12); }
+
+/* STICKY */
+.sbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,245,239,.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border);
+  padding: 10px 20px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+}
+.sc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .88rem; font-weight: 800;
+  color: var(--navy);
+}
+.brow { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .62rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 7px 16px; border-radius: 3px;
+  border: none; cursor: pointer; transition: all .18s;
+}
+.b0 { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+.b0:hover { border-color: var(--navy); color: var(--navy); }
+.b1 { background: var(--navy); color: #e8dfc8; }
+.b1:hover { background: var(--navy2); }
+.b2 { background: var(--gold); color: #fff; }
+.b2:hover { background: var(--gold2); }
+
+/* PROGRESS */
+.pw {
+  background: rgba(248,245,239,.97);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 20px;
+  position: sticky; top: 49px; z-index: 99;
+}
+.pt { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.pf {
+  height: 100%;
+  background: linear-gradient(90deg, var(--s1), var(--s2), var(--s3), var(--s4));
+  width: 0%; border-radius: 2px; transition: width .5s;
+}
+.px {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .62rem; color: var(--dim);
+  text-align: right; margin-top: 4px;
+  font-weight: 600; letter-spacing: .08em;
+}
+
+/* MAIN */
+main {
+  max-width: 880px; margin: 0 auto;
+  padding: 28px 16px 80px;
+}
+
+/* SECTION HEADER */
+.sec-head {
+  display: flex; align-items: center;
+  gap: 14px; margin: 40px 0 18px;
+}
+.sec-head::before, .sec-head::after {
+  content: ''; flex: 1; height: 1.5px;
+}
+.sec-head span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .65rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase;
+  white-space: nowrap; padding: 6px 16px;
+  border-radius: 2px;
+}
+.sh1::before, .sh1::after { background: var(--s1); }
+.sh1 span { color: #fff; background: var(--s1); }
+.sh2::before, .sh2::after { background: var(--s2); }
+.sh2 span { color: #fff; background: var(--s2); }
+.sh3::before, .sh3::after { background: var(--s3); }
+.sh3 span { color: #fff; background: var(--s3); }
+.sh4::before, .sh4::after { background: var(--s4); }
+.sh4 span { color: #fff; background: var(--s4); }
+
+/* QUESTION CARD */
+.qc {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 20px 24px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 6px rgba(26,20,16,.06);
+  transition: all .25s;
+}
+.qc.gc { background: var(--cbg); border-color: var(--cbr); }
+.qc.rc { background: var(--cwbg); border-color: var(--cwbr); }
+
+/* left accent bar by topic */
+.qc.s1 { border-left: 5px solid var(--s1); }
+.qc.s2 { border-left: 5px solid var(--s2); }
+.qc.s3 { border-left: 5px solid var(--s3); }
+.qc.s4 { border-left: 5px solid var(--s4); }
+.qc.s1.gc, .qc.s2.gc, .qc.s3.gc, .qc.s4.gc { border-left-color: var(--cbr); }
+.qc.s1.rc, .qc.s2.rc, .qc.s3.rc, .qc.s4.rc { border-left-color: var(--cwbr); }
+
+.qnum {
+  font-family: 'Montserrat', sans-serif;
+  font-size: .6rem; font-weight: 800;
+  letter-spacing: .18em; text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.qc.s1 .qnum { color: var(--s1); }
+.qc.s2 .qnum { color: var(--s2); }
+.qc.s3 .qnum { color: var(--s3); }
+.qc.s4 .qnum { color: var(--s4); }
+
+.qtext {
+  font-size: 1rem; font-weight: 700;
+  line-height: 1.6; color: var(--navy);
+  margin-bottom: 14px;
+}
+
+/* KEYWORD CHOICES GRID */
+.opts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+@media(max-width:520px) { .opts { grid-template-columns: 1fr; } }
+
+.ob {
+  width: 100%;
+  background: #f4f0e8;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 9px 16px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: .02em;
+  transition: all .15s;
+}
+.ob:hover:not(:disabled) {
+  background: #ede8d8;
+  border-color: var(--navy);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(30,45,69,.1);
+}
+.ol {
+  font-size: .7rem; font-weight: 800;
+  min-width: 22px; flex-shrink: 0;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 2px;
+  padding: 2px 6px;
+  text-align: center;
+  letter-spacing: .05em;
+}
+.qc.s1 .ol { background: var(--s1); }
+.qc.s2 .ol { background: var(--s2); }
+.qc.s3 .ol { background: var(--s3); }
+.qc.s4 .ol { background: var(--s4); }
+
+.ob.oc {
+  background: var(--cbg);
+  border-color: var(--cbr);
+  color: var(--cok);
+}
+.ob.oc .ol { background: var(--cbr); }
+.ob.ow {
+  background: var(--cwbg);
+  border-color: var(--cwbr);
+  color: var(--cwr);
+}
+.ob.ow .ol { background: var(--cwbr); }
+.ob:disabled { cursor: default; transform: none !important; box-shadow: none !important; }
+.om { margin-left: auto; flex-shrink: 0; font-size: 1.1rem; }
+
+.exp {
+  display: none;
+  margin-top: 11px;
+  padding: 10px 14px;
+  background: #fffbf0;
+  border-left: 4px solid var(--gold);
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+  border-radius: 0 3px 3px 0;
+  font-family: 'Merriweather', serif;
+}
+
+/* RESULT */
+.rp {
+  display: none;
+  background: var(--navy);
+  color: #e8dfc8;
+  border-radius: 6px;
+  padding: 48px 28px;
+  text-align: center;
+  margin-top: 36px;
+  border: 2px solid var(--gold);
+}
+.rp h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--gold2); margin-bottom: 8px;
+}
+.rsco {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 5rem; font-weight: 800;
+  color: #f0c840; line-height: 1;
+  margin: 10px 0;
+}
+.rmsg {
+  font-style: italic; color: #8a9ab8;
+  margin-bottom: 22px; font-size: 1rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="h-label">Rizal Course · Lesson 6 · Real Exam Style</span>
+  <h1>The Story of <span>Colonization</span></h1>
+  <p>Keyword-choice format · Practice like it's the real thing</p>
+  <div class="topic-row">
+    <span class="tp tp1">Pacto de Sangre</span>
+    <span class="tp tp2">Conquista Espiritual</span>
+    <span class="tp tp3">Cultural Entrapment</span>
+    <span class="tp tp4">Ideology of Submission</span>
+  </div>
+</header>
+
+<div class="sbar">
+  <div class="sc" id="sd">Score: 0 / 0</div>
+  <div class="brow">
+    <button class="btn b0" onclick="revealAll()">Reveal All</button>
+    <button class="btn b1" onclick="submitExam()">Submit</button>
+    <button class="btn b2" onclick="resetExam()">Reset</button>
+  </div>
+</div>
+
+<div class="pw">
+  <div class="pt"><div class="pf" id="pf"></div></div>
+  <div class="px" id="px">0 of 80 answered</div>
+</div>
+
+<main>
+  <div id="con"></div>
+  <div class="rp" id="rp">
+    <h2>Exam Complete!</h2>
+    <div class="rsco" id="rs">—</div>
+    <p class="rmsg" id="rm"></p>
+    <button class="btn b2" onclick="resetExam()">Try Again</button>
+  </div>
+</main>
+
+<script>
+const Q = [
+
+// ══════════════════════════════════════════════
+// PACTO DE SANGRE — 20 items
+// ══════════════════════════════════════════════
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The practice of sealing a treaty of alliance and friendship by mixing blood and wine that BOTH leaders drink.",
+  o:["Reduccion","Pacto de Sangre","Conquista Espiritual","Empadronado"],
+  a:1, e:"The Pacto de Sangre (blood compact) is the ancient Filipino ritual of sealing friendship and alliance by mixing blood from incisions in the leaders' arms with wine — which BOTH leaders then drink." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"He interpreted the blood compact as a legal treaty obligating Spain to ASSIMILATE the Philippines.",
+  o:["Andres Bonifacio","Apolinario Mabini","Jose Rizal","Marcelo del Pilar"],
+  a:3, e:"Marcelo del Pilar, in his La Soberania Monacal en Filipinas, interpreted the blood compact as a legal treaty — obligating Spain to assimilate the Philippines and expel the friars who violated the oath." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"He believed the blood compact was INVALID from the start because the Spaniards were beguiling Sikatuna while pretending friendship.",
+  o:["Marcelo del Pilar","Apolinario Mabini","Andres Bonifacio","Jose Rizal"],
+  a:2, e:"In his 'Ang Dapat Mabatid ng mga Tagalog,' Bonifacio argued the Spaniards were pretending — beguiling Sikatuna. Since they did not abide by their promise, reason dictates the justness of separating from Spain." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"He believed the blood compact was VALID but VIOLATED by Spain — which justified REVOLUTION.",
+  o:["Marcelo del Pilar","Apolinario Mabini","Andres Bonifacio","Filomeno Aguilar"],
+  a:1, e:"Mabini believed: 'Our ancestors have recognized the ancient Kings of Castile as protectors and allies in a pact sealed with blood.' But since the Spaniards shamelessly violated it, this justified revolution." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The Filipino datu from Bohol who participated in the famous blood compact with Legazpi.",
+  o:["Lapu-Lapu","Rajah Sulayman","Sikatuna","Datu Puti"],
+  a:2, e:"Sikatuna was the native leader (ruler of Bohol) who performed the blood compact with Miguel Lopez de Legazpi in 1565 — the most famous blood compact in Philippine history." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The three scholars who argued the blood compact was only a LOCALIZED EVENT, not a national treaty.",
+  o:["Del Pilar, Bonifacio, Mabini","Rizal, Blumentritt, Craig","Schumacher, Majul, Aguilar","Agoncillo, Constantino, Quibuyen"],
+  a:2, e:"Schumacher, Cesar Adib Majul, and Filomeno Aguilar argued the blood compact was only a localized event — at most binding between the people of Bohol and the Spain of Felipe II." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The title of del Pilar's work where he interpreted the blood compact as obligating Spain to assimilate the Philippines.",
+  o:["Ang Dapat Mabatid ng mga Tagalog","La Soberania Monacal en Filipinas","El Progreso de Filipinas","Mis Reminiscencias"],
+  a:1, e:"'La Soberania Monacal en Filipinas' was del Pilar's work where he interpreted the blood compact as a legal treaty that obligated Spain to assimilate the Philippines and that the friars' actions constituted perjury on Spain's part." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The title of Bonifacio's work where he argued the blood compact was invalid from the start.",
+  o:["La Soberania Monacal en Filipinas","El Progreso de Filipinas","Ang Dapat Mabatid ng mga Tagalog","Mis Reminiscencias"],
+  a:2, e:"'Ang Dapat Mabatid ng mga Tagalog' (What the Tagalogs Should Know) was Bonifacio's work where he detailed how the Spaniards extended friendship through the blood compact while secretly planning to deceive — making the oath invalid from the start." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The contemporary Filipino scholar whose work forms the PRIMARY SOURCE for the Pacto de Sangre discussion in Lesson 6.",
+  o:["Floro Quibuyen","Filomeno Aguilar","Cesar Adib Majul","Renato Constantino"],
+  a:1, e:"Filomeno Aguilar (described as 'still alive' in the text) is the primary source for the Pacto de Sangre discussion. The discussion is drawn primarily from his account, and through him, from other historians like Schumacher." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The painting by Juan Luna depicting the blood compact between Sikatuna and Legazpi.",
+  o:["Spoliarium","Las Virgenes Cristianas","El Pacto de Sangre","La Bulakena"],
+  a:2, e:"Juan Luna painted 'El Pacto de Sangre' — depicting the famous blood compact. Rizal himself posed as Sikatuna in this painting. It was painted in return for a scholarship Luna received from the Ayuntamiento de Manila." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"Rizal posed as which figure in Juan Luna's painting of the blood compact?",
+  o:["Legazpi","A Spanish soldier","Sikatuna","A native chief's adviser"],
+  a:2, e:"Rizal posed as Sikatuna in Luna's 'El Pacto de Sangre' — a fact noted in Lesson 6 as evidence that Rizal was deeply aware of and engaged with the significance of the blood compact." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The TWO MAIN AIMS of the Propaganda Movement that del Pilar connected to the blood compact.",
+  o:["Revolution and independence","Expulsion of friars and assimilation of the Philippines to Spain","Press freedom and trial by jury","Education reform and separation of Church and State"],
+  a:1, e:"Del Pilar argued the blood compact obligated Spain to: (1) expel the friars (who violated the oath through their abuses) and (2) assimilate the Philippines to Spain. These were the two main aims of the Propaganda Movement when del Pilar was at the helm." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The blood compact between Magellan and this leader of Cebu was the first recorded compact with the Spaniards.",
+  o:["Sikatuna","Lapu-Lapu","Humabon","Rajah Sulayman"],
+  a:2, e:"The text mentions 'the Spaniards' entry to the different chiefdoms back then was through blood compacts, either directly like what happened when Magellan sealed one with Humabon...' — Humabon was the leader of Cebu." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"Another blood compact mentioned in the text was between this Spanish conquistador and the ruler of Manila, Sulayman.",
+  o:["Legazpi","De Goiti","Magellan","De Sande"],
+  a:1, e:"The text mentions 'the one between de Goiti and Sulayman' as another example of the blood compacts used by the Spaniards to enter different chiefdoms — demonstrating that colonization formally began through these compacts." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"According to the localized event argument, the blood compact was only binding on Spain UNTIL what?",
+  o:["Until the Philippines became a colony","Until the GomBurZa were executed","Until the time of Felipe II was over — after which Spain was no longer obliged","Until the natives accepted Christianity"],
+  a:2, e:"The localized event argument held that the compact was only between the people of Bohol and the Spain of Felipe II. Once the time of Felipe II was over, Spain was no longer obliged to honor the oath — making long-term assimilation claims invalid." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"In Rizal's annotation of Morga, he noted that contracts the first Spaniards made with Filipino chiefs were 'consummately ______.'",
+  o:["legal","sacred","illicit","binding"],
+  a:2, e:"Rizal noted in his annotation of Morga that 'contracts that the first Spaniards celebrated with the Filipino chiefs' were 'consummately illicit' — suggesting he was closer to Bonifacio's view that the compacts were invalid." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"Del Pilar's interpretation of the compact viewed Legazpi as representing this entity when he drank from the cup.",
+  o:["The Catholic Church","The Spanish military","The King of Spain / Official representative of Spain","The Pope"],
+  a:2, e:"By drinking the mix containing Sikatuna's blood, Legazpi — as the official representative of the King — agreed to take the Philippines into Spain's fold. This is what made del Pilar consider it a legally binding national treaty." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"Not honoring the blood compact by failing to assimilate the Philippines would count as this, according to del Pilar.",
+  o:["Revolution","Perjury","Separation","Treason"],
+  a:1, e:"Del Pilar argued that to not expel the friars who violated the oath, and to not assimilate the Philippines to Spain, would count as PERJURY on the part of the colonizers — something Spain cannot and should not do." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"The blood compact was NOT introduced by the Spaniards — it was an ancient Filipino custom. This fact is ONE of the three KEY POINTS about the ritual. What are the other two?",
+  o:["It was only practiced in Bohol and it involved only the leaders drinking","It sealed friendship/siblinghood AND concluded alliances","It was a secret ritual known only to the principalia","It required witnesses from both sides and a written record"],
+  a:1, e:"The three key points: (1) the ritual was NOT brought by Spaniards, (2) it sealed friendship or siblinghood, and (3) it was done to conclude alliances. Both the friendship AND the alliance aspects are essential to understanding the blood compact's significance." },
+
+{ s:"s1", sec:"Pacto de Sangre",
+  q:"Despite their disagreements on the compact's validity, BOTH assimilationists AND separatists agreed on this one thing.",
+  o:["That the Philippines should remain part of Spain","That the blood compact formally started the colonization","That the blood compact was only a local event","That Sikatuna was the rightful ruler of all the Philippines"],
+  a:1, e:"Despite their disagreements — whether the compact was valid (del Pilar) or invalid (Bonifacio), national treaty or local event — neither side disputed that the blood compact, or blood compacts, formally started the colonization of the Philippines." },
+
+// ══════════════════════════════════════════════
+// CONQUISTA ESPIRITUAL — 20 items
+// ══════════════════════════════════════════════
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The term for the friar's method of converting the native Filipinos to Christianity — the spiritual conquest.",
+  o:["Reduccion","Empadronado","Conquista Espiritual","Bajo de la campana"],
+  a:2, e:"Conquista Espiritual (spiritual conquest) refers to the method the friars used to preserve and even expand the foothold that the ritual of friendship and alliance had gained — by spreading Christianity among the native population." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"In Leon Maria Guerrero's prologue, the Friar is called 'the Last Spaniard' while Rizal is called this.",
+  o:["The First Filipino","The Great Propagandist","The True Filipino","The Last Filipino"],
+  a:0, e:"Leon Maria Guerrero called the Friar 'the Last Spaniard' — opposite to Rizal as 'the First Filipino.' The friar was at the beginning and at the end of Spanish presence; the influences he planted outlasted even the most powerful Governor General." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"Miguel Lopez de Legazpi brought approximately this many men to the Philippines — too few to colonize an entire archipelago by force alone.",
+  o:["1,000 soldiers","385 men","500 soldiers","250 men"],
+  a:1, e:"Legazpi could not have hoped of colonizing the entire archipelago with the 385 or so men that he brought — military force alone was insufficient. The friar was essential precisely because convincing natives required a different approach." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"These pre-colonial healers who healed through spells or 'yamyam' were supplanted by the friar's Christian practices.",
+  o:["Saludadores","Doctrineros","Ensalmadores","Principales"],
+  a:2, e:"Ensalmadores were healers through spells or yamyam. The friar replaced their spells with Christian prayers. Along with saludadores (healers through saliva/breath), they held preeminent positions in pre-colonial society that the friar needed to supplant." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"These pre-colonial healers who healed through saliva, breath, or 'tutho' were also supplanted by the friar.",
+  o:["Ensalmadores","Saludadores","Babaylan","Principales"],
+  a:1, e:"Saludadores were healers through saliva, breath, or tutho. The friar replaced their healing methods with the rosary, scapular, or consecrated bread (ostia) and other sacramentals." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The generic Spanish name given by the friar to ALL native spirit beings, meaning 'bewitched or spell-bound.'",
+  o:["Maligno","Anito","Engkantado / Engkantada","Aswang"],
+  a:2, e:"The friar gave the generic name 'engkantados' or 'engkantadas' to all indigenous spirit beings — a word that in the friar's native Spanish meant 'bewitched or spell-bound.' He then assigned specific names to individual beings." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The name given to the fire that jumps or leaps distances — named after a saint.",
+  o:["Multo","Cafre","Maligno","Santelmo"],
+  a:3, e:"Santelmo is St. Elmo's Fire — the name the friar gave to the fire that jumps or leaps distances. 'Santelmo' is derived from 'Saint Elmo.'" },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The spirit being described as the 'possessor of the house' — a squat, playful, mischievous dweller of anthills.",
+  o:["Cafre","Sirena","Duende","Multo"],
+  a:2, e:"Duende comes from 'dueño de casa' meaning 'possessor of the house.' It is the squat and often playful and mischievous dweller of the anthill or human habitation — said to put a woman's skirt on one of the pillars of the house." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The spirit being described as a beautiful woman with a fish-like lower body whose songs lure humans to their deaths at sea.",
+  o:["Cafre","Multo","Duende","Sirena"],
+  a:3, e:"The sirena is the beautiful woman whose lower body is that of a fish and whose songs would lure humans to imminent demise — blamed when fishermen drowned at sea." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The spirit being described as a cigar-chomping giant who frequents trees and fancies young maidens.",
+  o:["Duende","Santelmo","Cafre","Multo"],
+  a:2, e:"The cafre is described as 'the cigar-chomping big guy who frequents trees and fancies young maiden' — one of the spirit beings to whom the friar gave a specific name as part of Christianizing the native belief system." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The spirit being described as the often vengeful spirit of the dead.",
+  o:["Sirena","Multo","Cafre","Duende"],
+  a:1, e:"Multo (from 'murio' meaning dead) is the often vengeful spirit of the dead — one of the specific names the friar assigned to indigenous spirit beings." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The friar's generic term for particularly bad or evil spirits that he did not give a specific name to.",
+  o:["Engkantado","Anito","Aswang","Maligno"],
+  a:3, e:"Maligno was the friar's generic name for the bad spirits he heard tales about but did not give specific names to. By not denying them and giving them a name, he affirmed their existence within a Christian framework." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The Visayan term for spirit beings meaning 'not like us' — which the fair-skinned, strange-speaking friar seemed to embody.",
+  o:["Engkantado","Dili ingun nato","Mangtiaway","Maligno"],
+  a:1, e:"'Dili ingun nato' is the Visayan phrase meaning 'not like us.' The friar — being fair-skinned, speaking an unintelligible tongue, and looking very different — fit the very descriptions of these beings, which is why natives believed the friar might be one of them." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The 17th century Jesuit missionary who narrated how receiving the Holy Sacraments cured many serious illnesses and how drinking holy water spared people in Bohol from death.",
+  o:["Fr. Demeterio","Padre Pelaez","Pedro Chirino","Francisco Sanchez"],
+  a:2, e:"Pedro Chirino (17th century Jesuit missionary) narrated these stories — how receiving the Holy Sacraments cured serious illnesses and how people in Bohol suffering from head and stomach pains were spared from death after drinking holy water." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The Jesuit whose ideas about the engkantos are the MAIN SOURCE for the Conquista Espiritual discussion in Lesson 6.",
+  o:["Pedro Chirino","Francisco Sanchez","Padre Pelaez","Fr. Demeterio"],
+  a:3, e:"The text explicitly states: 'The ideas about the engkantos are drawn mainly from the Jesuit Fr. Demeterio.' Pedro Chirino's stories about healing are separate from the main engkanto discussion." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The friar replaced the saliva or breath healing of the saludadores with these Christian sacramentals.",
+  o:["Holy water and ashes","The rosary, scapular, or consecrated bread (ostia)","The Bible and crucifix","Blessed oil and incense"],
+  a:1, e:"The saliva or breath of the saludadores was replaced by the rosary, scapular, or consecrated bread (ostia). The spells of the ensalmadores were replaced by Christian prayers. The cross became a weapon against evil spirits." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"This Augustinian friar-navigator was an integral part of the colonization effort — showing the friar's role beyond just spiritual adviser.",
+  o:["Fray Chirino","Fray Urdaneta","Fray Font","Fray Rodriguez"],
+  a:1, e:"Fray Urdaneta is mentioned as an example of a friar who was also a navigator — showing that aside from being the spiritual adviser, the friar played multiple essential roles in the colonization effort." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The Conquista Espiritual worked because the natives' animist beliefs bore STRIKING SIMILARITY to what?",
+  o:["Spanish military culture","The Christian belief system proclaimed by the friar — both involving a spiritual realm with entities that affected human life","European economic systems","The colonial government's administrative structure"],
+  a:1, e:"Being mostly animists, the natives believed in a spiritual realm inhabited by different entities — and these entities were blamed for unexplainable events. This bore striking similarity to the friar's Christian belief system, making conversion much easier." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"After convincing the natives' minds and souls, the friar expanded his role beyond preacher to also become these things.",
+  o:["Governor, judge, and tax collector","Teacher, healer, counselor, and even farmer","Military commander, diplomat, and merchant","Architect, engineer, and landowner"],
+  a:1, e:"With his pervading presence in society, the friar became not just a preacher but also a teacher, healer, counselor, and even farmer. This made it easy for him to maintain and even expand what the conquistador had gained." },
+
+{ s:"s2", sec:"Conquista Espiritual",
+  q:"The two vows that some friars violated — which caused them to become servants of themselves rather than of God or the King.",
+  o:["Poverty and obedience","Chastity and poverty","Obedience and chastity","Service and humility"],
+  a:1, e:"Some friars violated their vows of CHASTITY (giving in to lust) and POVERTY (giving in to greed). 'Instead of living true to his vows of chastity and poverty, he had on occasions gave in to lust and greed.'" },
+
+// ══════════════════════════════════════════════
+// CULTURAL ENTRAPMENT — 20 items
+// ══════════════════════════════════════════════
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The name given to the Spanish program of resettlement that brought native Filipinos into organized settlements.",
+  o:["Empadronado","Reduccion","Bajo de la campana","Doctrina"],
+  a:1, e:"Reduccion was the program of resettlement. The doctrinero would find natives, indoctrinate them, and bring them into one settlement. Once large enough, Manila would elevate it to a pueblo with a gobernadorcillo to govern it." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"A settlement that was part of an existing town but NOT within its capital and did NOT have a resident priest.",
+  o:["Doctrina","Cabecera","Visita","Parroquia"],
+  a:2, e:"A visita was a settlement (village) that was part of an existing town but not within its capital and had no resident priest. The doctrinero from the cabecera would only VISIT — not reside in — these villages." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"A settlement that HAD a resident priest — the doctrinero.",
+  o:["Visita","Doctrina","Cabecera","Empadronado"],
+  a:1, e:"A doctrina was a settlement that had a resident priest, who was called the doctrinero. Initially some settlements were visitas, but once a doctrinero resided there, they became doctrinas." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The CENTER of the pueblo or doctrina — where the church and parochial school were found — where the missionary resided.",
+  o:["Visita","Parroquia","Cabecera","Convento"],
+  a:2, e:"The cabecera was the place where the missionary resided — usually the center of the pueblo or doctrina. It was also where the church and the parochial school were found." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The SPECIFIC PLACE of residence of the doctrinero within the settlement.",
+  o:["Cabecera","Visita","Parroquia","Convento"],
+  a:3, e:"The convento was the specific place of residence of the doctrinero — distinct from the broader cabecera area. It is still a familiar term today, referring to the priest's residence attached to the church." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"A relatively new term (c. late 17th century) referring to the cabecera and its surrounding visitas — what we call a 'parish' today.",
+  o:["Doctrina","Visita","Convento","Parroquia"],
+  a:3, e:"Parroquia was the relatively new term (c. late 17th century) used to refer to the cabecera and its surrounding visitas — essentially the parish as we know it today. It is described as 'perhaps the term most familiar today.'" },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The term for REGISTERED RESIDENTS of the pueblo, visita, or doctrina.",
+  o:["Doctrinero","Empadronado","Gobernadorcillo","Principales"],
+  a:1, e:"Empadronado was the term for registered residents of the pueblo, visita, or doctrina. Through the reduccion program, natives were brought into settlements and officially registered as empadronados." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The resident priest who ran the settlement and was responsible for the Christianization of the natives.",
+  o:["Gobernadorcillo","Empadronado","Doctrinero","Conquistador"],
+  a:2, e:"The doctrinero was the resident priest of the settlement — the one who ran the doctrina, residing in the convento within the cabecera, responsible for the spiritual care and Christianization of the native population." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The rule that allowed natives to settle in SEPARATE VILLAGES as long as they stayed within hearing distance of the church bell.",
+  o:["Reduccion","Empadronado","Bajo de la campana","Doctrina"],
+  a:2, e:"Bajo de la campana ('under the sound of the bell') was the rule that allowed natives who did not wish to settle within the pueblo to stay in separate villages — as long as those settlements remained within hearing distance of the church bell of the cabecera." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The contemporary scholar whose 2014 work on a Laguna land dispute provides the data for the colonial settlement terms in Lesson 6.",
+  o:["Filomeno Aguilar","Floro Quibuyen","Prof. Concepcion","Ambeth Ocampo"],
+  a:2, e:"Prof. Concepcion (2014) wrote 'Collaborative production of civilizing spaces in Spanish Philippines: The Longos-Paete land dispute in Laguna, 17th-18th century.' Her work provides the data for understanding colonial settlement terms like visita, doctrina, cabecera, empadronado, convento, and reduccion." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The Laws of the Indies provision that stated natives should be congregated in villages WITHOUT COERCION.",
+  o:["Law I, Book VI, Title III","Law 19, Book VI, Title I","Law 7, Book III, Title V","Law 12, Book IV, Title II"],
+  a:1, e:"Law 19, Book VI, Title I stated: 'So that they may benefit from Christianity and law and order... let them be congregated and live together... we command the Viceroys and Governors to achieve this by all possible means, WITHOUT COERCING THEM.'" },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"This pre-colonial game — already present when Magellan arrived in 1521 — was used to express the natives' ambivalent feelings about colonial rule.",
+  o:["Sipa","Palosebo","Juego de gallos (Sabong / Cockfighting)","Palo sebo"],
+  a:2, e:"Cockfighting (juego de gallos/sabong) was already here when Magellan arrived in 1521 — included in Pigafetta's account of their visit to Palawan. During colonial times it took on political undertones: red = indigenous courage, white = colonizers." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"During the colonial period, red in cockfighting symbolized this, while white symbolized the colonizers.",
+  o:["Death and defeat","The Catholic faith","Indigenous courage and life","Submission to Spain"],
+  a:2, e:"Traditionally red denoted courage and life (the superior), white denoted death and defeat. During colonial times, red symbolized indigenous courage while white symbolized the colonizers — but in the actual fight, the white had as much chance of winning as red." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The PRE-COLONIAL ELITES most likely to remain unconvinced by the friar's promises — because they were the ones SUPPLANTED.",
+  o:["Ordinary farmers and fishermen","The shamans, ensalmadores, saludadores, and principales","The young warriors","The Chinese traders in the Philippines"],
+  a:1, e:"'In most cases they were the precolonial elites, the shamans, ensalmadores, saludares, the principales; and understandably so because they were the ones supplanted by the friar and the colonial government official.'" },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The scholar who noted that gambling became the primary expression of the natives' ambivalent attitude toward colonial rule.",
+  o:["Filomeno Aguilar","Fr. Demeterio","Prof. Concepcion","Floro Quibuyen"],
+  a:0, e:"Aguilar noted that gambling — and particularly cockfighting — became the primary expression of the natives' ambivalent feelings. Their lives were literally a gamble between adhering to the Spanish system (risking anito wrath) or rejecting it (risking the friar's/officials' wrath)." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"What happened to those unconvinced natives who STILL decided to settle in the pueblos?",
+  o:["They were rewarded with higher social status","They were torn between old traditions and the new system — accepting some aspects of Spanish life, rejecting others; their attitude remained AMBIVALENT","They secretly maintained all indigenous rituals without detection","They were made gobernadorcillos to win their cooperation"],
+  a:1, e:"Those unconvinced but still settling found themselves torn between the two opposing spheres of power. In time they learned to maneuver — meeting their duty to Hispanic masters without utterly betraying their indigenous beliefs. Their attitude remained ambivalent." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"The TWO PASSIVE REACTIONS of unconvinced natives who refused to settle in the pueblos.",
+  o:["They bribed friars and joined the principalia","Violent means (killing missionaries) OR passive resistance (moving back to forest clearings and river heads)","They petitioned the King and fled to China","They joined the tulisanes or married into the Spanish community"],
+  a:1, e:"There were two reactions: (1) violent means like killing the missionaries; and (2) passive resistance by moving back to the forest clearings and river heads — getting away from the settlements and the reduccion program." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"What were the natives taught in the settlements under the reduccion program?",
+  o:["Advanced Spanish philosophy and classical literature","Basic Spanish language (enough for catechesis and prayers) and the Spanish way of life","How to pay colonial tribute efficiently","Military tactics for defending Spain's colonial interests"],
+  a:1, e:"In the settlements, natives were taught the Spanish language (at least enough to understand basic catechesis and memorize basic prayers), and were initiated to the Spanish way of life. As time went by, generations came to believe the Spanish culture was the better, if not the only, culture." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"Bonifacio's work where he condemned the emptiness of Spain's promises in light of the backwardness of the socio-political system.",
+  o:["La Soberania Monacal en Filipinas","El Progreso de Filipinas","Ang Dapat Mabatid ng mga Tagalog","Mis Reminiscencias"],
+  a:2, e:"In 'Ang Dapat Mabatid ng mga Tagalog,' Bonifacio condemned the emptiness of the Spanish promises 'in the light of the backwardness of the socio-political system and the abuses of religious and civil officials' — the very promises that the cultural entrapment was built on." },
+
+{ s:"s3", sec:"Cultural Entrapment",
+  q:"According to Craig, the Filipino's ______ 'could not be easily destroyed' — which ironically contributed to their entrapment.",
+  o:["Intelligence","Pride","Loyalty","Courage"],
+  a:2, e:"Craig observed that 'a Filipino's loyalty could not be easily destroyed.' This loyalty — to both the indigenous system and the colonial one — left the native unable to fully commit to either, contributing to the cultural entrapment of ambivalence." },
+
+// ══════════════════════════════════════════════
+// IDEOLOGY OF SUBMISSION — 20 items
+// ══════════════════════════════════════════════
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The primary work of Rizal from which the ideology of submission discussion is drawn.",
+  o:["Noli Me Tangere","La Indolencia de los Filipinos","Amor Patrio","The Philippines A Century Hence"],
+  a:3, e:"'The Philippines A Century Hence' is the primary source for the ideology of submission discussion. Three paragraphs in, Rizal described Filipinos caught in their 'metamorphosis without confidence in their past, without faith in their present and no fond hope of the years to come.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"Rizal's phrase that best summarizes the ideology of submission — Filipinos caught in their metamorphosis with no confidence in their past, no faith in their present, and no hope for the future.",
+  o:["'The Filipino forgot himself and accepted the yoke'","'Three centuries of brutalization converted a masterpiece into a caricature'","'Without confidence in their past, without faith in their present, and no fond hope of the years to come'","'Extend his hands to the chains, bow his neck beneath the yoke'"],
+  a:2, e:"Rizal described Filipinos as caught in their 'metamorphosis without confidence in their past, without faith in their present and no fond hope of the years to come' — which Lesson 6 calls 'perhaps the best summary of the ideology of submission.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The friar who called Filipinos 'malicious, untrustworthy, dull and lazy' — contributing to the ideology of submission.",
+  o:["Pedro Murillo Velarde","Pedro Chirino","Antonio Morga","Pedro Chirino"],
+  a:0, e:"Gaspar de San Agustin called Filipinos 'malicious, untrustworthy, dull and lazy.' For every honest writer like Pedro Chirino and Antonio Morga, there was an unfair one like Agustin or Velarde." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The friar who called Filipinos 'the embryo of nature and the offspring of grossness.'",
+  o:["Gaspar de San Agustin","Pedro Chirino","Francisco Sanchez","Pedro Murillo Velarde"],
+  a:3, e:"Pedro Murillo Velarde called Filipinos 'the embryo of nature and the offspring of grossness.' Rizal noted that thankfully his work (like Agustin's) was not published during his time, though it must have profoundly affected how others in his circles viewed the natives." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"These two friars wrote HONEST descriptions of Filipinos — contrasted by Lesson 6 with the deplorable writings of Agustin and Velarde.",
+  o:["Fray Font and Fray Rodriguez","Fray Urdaneta and Fray Damaso","Pedro Chirino and Antonio Morga","Fr. Demeterio and Padre Pelaez"],
+  a:2, e:"'For every Pedro Chirino, there was a Gaspar de San Agustin, and for every Antonio Morga, there was a Pedro Murillo Velarde' — meaning for every honest description, there was an unnecessary and unsavory one that contributed to the ideology of submission." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The THREE internal Filipino factors that Rizal identified as contributing to the ideology of submission.",
+  o:["Poverty, illiteracy, and lack of weapons","Pessimism, loyalty to Spain, and notorious disunity","Fear of friars, love of gambling, and excessive religiosity","Dependence on the principalia, cowardice, and mass ignorance"],
+  a:1, e:"Rizal identified three internal factors: (1) Filipino PESSIMISM ('extend his hands to the chains, bow his neck beneath the yoke'); (2) Filipino LOYALTY ('dazzled by hope of Paradise, cajoled by friendship, compelled by superiority of arms'); and (3) the Filipino's notorious DISUNITY." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"Rizal's powerful literary image describing the Filipino's PESSIMISM under colonial rule.",
+  o:["'Like a ship without a compass, the Filipino wandered'","'Extend his hands to the chains, bow his neck beneath the yoke, accept the future with the resignation of an invalid who watches the leaves fall'","'The Filipino slept while the storm of colonialism raged'","'Like a moth drawn to the flame, the Filipino could not resist'"],
+  a:1, e:"Rizal wrote: 'extend his hands to the chains, bow his neck beneath the yoke and accept the future with the resignation of an invalid who watches the leaves fall and foresees a long winter amid whose snows he discerns the outlines of his grave.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"Rizal's quote about Filipino LOYALTY to Spain for three centuries.",
+  o:["'They fought valiantly but were always defeated by superior weapons'","'The Philippine peoples have remained faithful during three centuries, giving up their liberty and independence, sometimes dazzled by hope of Paradise, sometimes cajoled by friendship, sometimes compelled by superiority of arms'","'The Filipinos chose loyalty over freedom because they feared the Church'","'Three centuries of loyalty produced only three centuries of suffering'"],
+  a:1, e:"Rizal wrote: 'So the Philippine peoples have remained faithful during three centuries, giving up their liberty and independence, sometimes dazzled by hope of the Paradise promised, sometimes cajoled by the friendship offered by a noble and generous people like the Spanish, sometimes also compelled by the superiority of arms...'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The 'show' or 'spectacle' the friar used to create the image of a SUPERIOR CULTURE that made natives look down on their own.",
+  o:["Cockfighting and gambling events","Religious shows — songs, lights, gold-arrayed images, worship in a strange language, legends, miracles, and sermons","Public executions to instill fear","Grand feasts and food distribution to the poor"],
+  a:1, e:"Rizal wrote: 'Religious shows that caught the eye, songs, lights, images arrayed with gold, worship in a strange language, legends, miracles and sermons' — through these the friar created, intentionally or not, the image of a superior culture, making natives look down at their own indigenous culture." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"What specifically did colonization make the Filipinos GRADUALLY FORGET, according to Rizal's 'The Philippines A Century Hence'?",
+  o:["How to farm and fish effectively","Their ancient traditions, recollections, writings, songs, poetry, and laws","Their knowledge of metallurgy and shipbuilding","Their trade relationships with China and Japan"],
+  a:1, e:"Rizal wrote: 'they gradually lost their ancient traditions, their recollections — they forgot their writings, their songs, their poetry, their laws in order to learn by heart other doctrines, which they did not understand, other ethics, other tastes, different from those inspired in their race.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"Rizal's metaphor comparing Filipinos to a beautiful creation ruined by incompetent craftsmen after three centuries of brutalization.",
+  o:["'The Philippine forest, once lush, was stripped bare by the colonial axe'","'The most beautiful work of divinity in the hands of certain artisans may finally be converted into a caricature'","'Like gold melted down and recast into a lesser metal'","'A masterpiece painting covered with layers of foreign paint'"],
+  a:1, e:"'Three centuries of brutalization and obscurantism have necessarily had some influence upon us, the most beautiful work of divinity in the hands of certain artisans may finally be converted into a caricature.' The friar and colonial officials were the 'certain artisans' who converted the Filipino people into a caricature of themselves." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The ULTIMATE PURPOSE of the efforts to make the Filipino appear inferior and deplorable, according to the text.",
+  o:["To discourage foreign powers from colonizing the Philippines","To 'make them into a toiler, a brute, a beast of burden and to develop a race without mind or heart'","To justify low wages for Filipino workers in colonial enterprises","To prevent Filipinos from participating in the colonial government"],
+  a:1, e:"The text states: 'Efforts were made, through writings and publications, to reduce whatever will and intelligence the natives had into nothingness for the ultimate purpose of making them into a toiler, a brute, a beast of burden and to develop a race without mind or heart.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The event that AWAKENED nationalist sentiments in the Filipino heart — described as 'a big slap to the face.'",
+  o:["The publication of the Noli Me Tangere","The founding of the Katipunan","The martyrdom of three secular priests in Bagumbayan (GomBurZa)","The failure of the Propaganda Movement"],
+  a:2, e:"'It took as big a slap to the face as the martyrdom of three secular priests in Bagumbayan — two of whom were known champions of nationalism — to awaken nationalist sentiments in the Filipino's heart.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The event that finally ROUSED the Filipino to a bloody revolution — 24 years after the GomBurZa executions.",
+  o:["The founding of La Solidaridad","The failure of the Propaganda Movement","Another martyrdom in Bagumbayan — Rizal's execution on December 30, 1896","The return of Rizal to the Philippines in 1892"],
+  a:2, e:"'And it took another martyrdom in Bagumbayan 24 years later to finally rouse the Filipino to a bloody revolution' — referring to Rizal's execution on December 30, 1896. GomBurZa was executed in 1872; Rizal in 1896 — exactly 24 years later." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The KEY EVIDENCE that the Crown did NOT originally intend the ideology of submission.",
+  o:["The Crown gave the Philippines independence after 300 years","The Crown through the Supreme Council FORBADE COERCION and both the Church and the Crown CONDEMNED SLAVERY — the ideology of submission was what ACTUALLY happened far from the Crown's oversight","The Crown paid reparations to the Philippines after independence","The Crown passed laws giving Filipinos equal voting rights with Spaniards"],
+  a:1, e:"'The world witnessed how both the Crown through the Supreme Council forbade coercion — cajole them if needed, but do not coerce them to accept the new system — and both the Church and the Crown condemned slavery.' The ideology of submission was the unintended but real outcome of what happened far from the Crown's oversight." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"According to Lesson 6, who was ALSO part of the problem of the ideology of submission — beyond the friar and government officials?",
+  o:["The Chinese traders who exploited Filipino labor","The ilustrados who betrayed the common people","The Filipino himself — through pessimism, loyalty, and notorious disunity","The secular clergy who competed with the friars"],
+  a:2, e:"'Truly the friar and the government official were only part of the problem, larger part though they might have been. There was the Filipino's pessimism... There was also the Filipino's loyalty... And there was the Filipino's notorious disunity.'" },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"After natives began to feel ashamed of their indigenous culture, what did they begin to believe about Spanish culture?",
+  o:["That it was wrong but necessary to tolerate","That it was superior to all other cultures and should be adopted completely","That the Spanish culture was the better, if not the only culture — and that Spain's way of life and system of belief brought progress","That they must outwardly accept it while secretly preserving their own traditions"],
+  a:2, e:"As time went by, 'there came generations of natives who came to believe that the Spanish culture was the better, if not the only, culture. That Spain's way of life and system of belief did bring progress and a better life...' — until Bonifacio and others saw through the emptiness of these promises." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The ideology of submission made the Filipino 'willingly accept the yoke of colonial power' and become what kind of creature?",
+  o:["A warrior without a cause","'The inferior creature' — a toiler, brute, and beast of burden without mind or heart","A servant who secretly planned revolution","A citizen who accepted Spanish rule only for economic benefits"],
+  a:1, e:"The text states the tale of how 'the Filipino forgot about himself, willingly accepted the yoke of the colonial power and became the inferior creature that the colonizing Spaniard might or might not have seen the Filipino to be' — a toiler, brute, and beast of burden without mind or heart." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The ideology of submission was 'conspicuously different' from the ideology BEHIND colonization. The colonization ideology included this principle that the submission ideology violated.",
+  o:["That the Philippines should be economically self-sufficient","That the friars should have more power than the Governor General","That everyone is equal in the eyes of God — forbidding coercion and condemning slavery","That Spain should rule the Philippines for exactly 300 years"],
+  a:2, e:"Despite their weaknesses, king and friar 'believed in everyone's equality in the eyes of God, if not in intelligence and culture. And thus, the world witnessed how both the Crown through the Supreme Council forbade coercion... and both the Church and the Crown condemned slavery.' The ideology of submission violated these original principles." },
+
+{ s:"s4", sec:"Ideology of Submission",
+  q:"The three-century duration of colonialism that Rizal cited in his famous quote about brutalization and obscurantism.",
+  o:["Two centuries","Three centuries","Four centuries","Five centuries"],
+  a:1, e:"Rizal wrote: 'Three centuries of brutalization and obscurantism have necessarily had some influence upon us, the most beautiful work of divinity in the hands of certain artisans may finally be converted into a caricature.' The Spanish colonial period in the Philippines lasted roughly three centuries (1565–1898)." },
+
+];
+
+let answered = 0, correct = 0;
+
+function build() {
+  const c = document.getElementById('con');
+  c.innerHTML = '';
+  let cs = '';
+  Q.forEach((q, i) => {
+    if (q.sec !== cs) {
+      cs = q.sec;
+      const cls = { "Pacto de Sangre":"sh1", "Conquista Espiritual":"sh2", "Cultural Entrapment":"sh3", "Ideology of Submission":"sh4" }[q.sec];
+      const d = document.createElement('div');
+      d.className = `sec-head ${cls}`;
+      d.innerHTML = `<span>${q.sec}</span>`;
+      c.appendChild(d);
+    }
+    const L = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = `qc ${q.s}`; card.id = 'c'+i;
+    card.innerHTML = `
+      <div class="qnum">No. ${i+1}</div>
+      <div class="qtext">${q.q}</div>
+      <ul class="opts">${q.o.map((o,j)=>`<li><button class="ob" onclick="pick(${i},${j})" id="o${i}${j}"><span class="ol">${L[j]}</span>${o}<span class="om" id="m${i}${j}"></span></button></li>`).join('')}</ul>
+      <div class="exp" id="e${i}">💡 ${q.e}</div>`;
+    c.appendChild(card);
+  });
+}
+
+function pick(qi, ch) {
+  const card = document.getElementById('c'+qi);
+  if (card.dataset.done) return;
+  card.dataset.done = '1';
+  const btns = card.querySelectorAll('.ob');
+  btns.forEach(b => b.disabled = true);
+  const ok = ch === Q[qi].a;
+  if (ok) { correct++; card.classList.add('gc'); btns[ch].classList.add('oc'); document.getElementById('m'+qi+ch).textContent = ' ✓'; }
+  else { card.classList.add('rc'); btns[ch].classList.add('ow'); document.getElementById('m'+qi+ch).textContent = ' ✗'; btns[Q[qi].a].classList.add('oc'); document.getElementById('m'+qi+Q[qi].a).textContent = ' ✓'; }
+  document.getElementById('e'+qi).style.display = 'block';
+  answered++; updateUI();
+}
+
+function updateUI() {
+  document.getElementById('sd').textContent = `Score: ${correct} / ${answered}`;
+  document.getElementById('pf').style.width = (answered/Q.length*100)+'%';
+  document.getElementById('px').textContent = `${answered} of ${Q.length} answered`;
+}
+
+function revealAll() {
+  Q.forEach((q,i) => {
+    const card = document.getElementById('c'+i);
+    if (card.dataset.done) return;
+    card.dataset.done = 'r';
+    card.querySelectorAll('.ob').forEach(b => b.disabled = true);
+    document.getElementById('o'+i+q.a).classList.add('oc');
+    document.getElementById('m'+i+q.a).textContent = ' ✓';
+    document.getElementById('e'+i).style.display = 'block';
+  });
+}
+
+function submitExam() {
+  const pct = Math.round(correct/Q.length*100);
+  document.getElementById('rs').textContent = `${correct} / ${Q.length} (${pct}%)`;
+  document.getElementById('rm').textContent =
+    pct >= 90 ? 'Excellent! You are ready for the real exam!' :
+    pct >= 75 ? 'Good job! Review the sub-topics where you made mistakes.' :
+    pct >= 50 ? 'Passing — but keep practicing. Study each sub-topic carefully.' :
+    'Keep reviewing! Go through each sub-topic one at a time.';
+  const rp = document.getElementById('rp');
+  rp.style.display = 'block';
+  rp.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetExam() {
+  answered = 0; correct = 0;
+  document.getElementById('rp').style.display = 'none';
+  updateUI(); build();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+build(); updateUI();
+</script>
+</body>
+</html>
